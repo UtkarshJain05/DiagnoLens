@@ -3,6 +3,8 @@
   line-height: 1.72;
   color: inherit;
   font-size: 0.94rem;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .prose h1,
@@ -90,6 +92,7 @@
   border-radius: 0.38em;
   background: var(--glass-surface-subtle);
   border: 1px solid var(--glass-border-outer);
+  overflow-wrap: anywhere;
 }
 
 .prose pre {
@@ -127,6 +130,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 /* Native Select Option Readability */

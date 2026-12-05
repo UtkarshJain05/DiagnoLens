@@ -156,6 +156,21 @@
   box-shadow: 0 0 28px var(--accent-glow);
 }
 
+@media (max-height: 620px) {
+  .lens-hero-ring {
+    width: 80px;
+    height: 80px;
+  }
+  .lens-hero-ring img {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+}
+
+#messages-container {
+  -webkit-overflow-scrolling: touch;
+}
+
 /* --- Typing Pulse, Scrollbar & Entrance --- */
 .lens-pulse {
   display: inline-flex;

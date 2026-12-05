@@ -71,7 +71,7 @@ export function renderChatList(dom, chats, activeChatId, editingChatId) {
       >
         <i data-lucide="message-square" class="h-4 w-4 shrink-0 ${isActive ? 'text-teal-500' : 'text-[var(--text-muted)]'}"></i>
         <span class="flex-1 truncate text-xs">${safeTitle}</span>
-        <div class="hidden group-hover:flex items-center gap-0.5 shrink-0">
+        <div class="chat-item-actions hidden group-hover:flex items-center gap-0.5 shrink-0">
           <button onclick="startEditChat(event, '${chat.id}')" class="rounded-lg p-1 hover:bg-[var(--glass-surface-strong)] text-[var(--text-muted)] hover:text-[var(--text-primary)]" title="Rename">
             <i data-lucide="pencil" class="h-3 w-3"></i>
           </button>
@@ -99,13 +99,15 @@ export function renderMessages(dom, chat, userName = "") {
   if (chat.messages.length === 0) {
     if (!userName) {
       dom.messagesContainer.innerHTML = `
-        <div class="flex h-full flex-col items-center justify-center px-4 py-8">
-          <div class="lens-hero-ring mb-5"><img src="/logo1.png" alt="DiagnoLens" class="relative z-10 h-20 w-20 object-contain drop-shadow-lg" /></div>
-          <h1 class="font-display text-3xl font-bold tracking-tight brand-gradient-text mb-1">DiagnoLens</h1>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-8">Clinical Diagnostic Intelligence</p>
-          <div class="w-full max-w-xl animate-message flex items-start gap-3">
-            <div class="w-8 h-8 rounded-xl glass-subtle p-1 border border-[var(--glass-border)] shrink-0"><img src="/logo1.png" alt="DiagnoLens" class="h-full w-full object-contain" /></div>
-            <div class="rounded-2xl rounded-tl-sm px-4 py-3 bubble-ai prose text-left">${escapeHtml(NAME_PROMPT_GREETING)}</div>
+        <div class="flex min-h-full flex-col items-center px-2 sm:px-4 py-3 sm:py-8">
+          <div class="my-auto flex w-full flex-col items-center">
+            <div class="lens-hero-ring mb-4 sm:mb-5"><img src="/logo1.png" alt="DiagnoLens" class="relative z-10 h-20 w-20 object-contain drop-shadow-lg" /></div>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight brand-gradient-text mb-1">DiagnoLens</h1>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)] text-center mb-5 sm:mb-8">Clinical Diagnostic Intelligence</p>
+            <div class="w-full max-w-xl animate-message flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl glass-subtle p-1 border border-[var(--glass-border)] shrink-0"><img src="/logo1.png" alt="DiagnoLens" class="h-full w-full object-contain" /></div>
+              <div class="rounded-2xl rounded-tl-sm px-4 py-3 bubble-ai prose text-left">${escapeHtml(NAME_PROMPT_GREETING)}</div>
+            </div>
           </div>
         </div>
       `;
@@ -113,28 +115,30 @@ export function renderMessages(dom, chat, userName = "") {
     }
 
     dom.messagesContainer.innerHTML = `
-      <div class="flex h-full flex-col items-center justify-center text-center px-4 py-8">
-        <div class="lens-hero-ring mb-6"><img src="/logo1.png" alt="DiagnoLens Emblem" class="relative z-10 h-20 w-20 object-contain drop-shadow-lg" /></div>
-        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight brand-gradient-text mb-2">Welcome back, ${escapeHtml(userName)}</h1>
-        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-5">DiagnoLens • Clinical Diagnostic Intelligence</p>
-        <h2 class="font-display text-xl sm:text-2xl font-medium text-[var(--text-primary)] mb-8 max-w-lg">What medical report or diagnostic scan would you like to examine?</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl w-full">
-          <button onclick="fastPrompt('Analyze my blood test results')" class="group glass-panel-strong rounded-2xl p-4 text-left transition-transform hover:-translate-y-0.5 hover:border-teal-500/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="flex h-8 w-8 items-center justify-center rounded-xl glass-subtle text-teal-500"><i data-lucide="activity" class="h-4 w-4"></i></span>
-              <i data-lucide="arrow-up-right" class="h-4 w-4 text-[var(--text-muted)] group-hover:text-teal-500 transition-colors"></i>
-            </div>
-            <div class="text-sm font-semibold text-[var(--text-primary)]">Analyze my blood test results</div>
-            <div class="text-xs text-[var(--text-muted)] mt-0.5">Interpret biomarkers, CBC &amp; metabolic panels</div>
-          </button>
-          <button onclick="fastPrompt('What does this X-ray show?')" class="group glass-panel-strong rounded-2xl p-4 text-left transition-transform hover:-translate-y-0.5 hover:border-sky-500/40">
-            <div class="flex items-center justify-between mb-2">
-              <span class="flex h-8 w-8 items-center justify-center rounded-xl glass-subtle text-sky-500"><i data-lucide="scan-line" class="h-4 w-4"></i></span>
-              <i data-lucide="arrow-up-right" class="h-4 w-4 text-[var(--text-muted)] group-hover:text-sky-500 transition-colors"></i>
-            </div>
-            <div class="text-sm font-semibold text-[var(--text-primary)]">What does this X-ray show?</div>
-            <div class="text-xs text-[var(--text-muted)] mt-0.5">Structured radiological findings &amp; observations</div>
-          </button>
+      <div class="flex min-h-full flex-col items-center text-center px-2 sm:px-4 py-3 sm:py-8">
+        <div class="my-auto flex w-full flex-col items-center">
+          <div class="lens-hero-ring mb-4 sm:mb-6"><img src="/logo1.png" alt="DiagnoLens Emblem" class="relative z-10 h-20 w-20 object-contain drop-shadow-lg" /></div>
+          <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight brand-gradient-text mb-2">Welcome back, ${escapeHtml(userName)}</h1>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--text-muted)] mb-4 sm:mb-5">DiagnoLens • Clinical Diagnostic Intelligence</p>
+          <h2 class="font-display text-lg sm:text-2xl font-medium text-[var(--text-primary)] mb-5 sm:mb-8 max-w-lg">What medical report or diagnostic scan would you like to examine?</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 max-w-2xl w-full">
+            <button onclick="fastPrompt('Analyze my blood test results')" class="group glass-panel-strong rounded-2xl p-4 text-left transition-transform hover:-translate-y-0.5 hover:border-teal-500/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl glass-subtle text-teal-500"><i data-lucide="activity" class="h-4 w-4"></i></span>
+                <i data-lucide="arrow-up-right" class="h-4 w-4 text-[var(--text-muted)] group-hover:text-teal-500 transition-colors"></i>
+              </div>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">Analyze my blood test results</div>
+              <div class="text-xs text-[var(--text-muted)] mt-0.5">Interpret biomarkers, CBC &amp; metabolic panels</div>
+            </button>
+            <button onclick="fastPrompt('What does this X-ray show?')" class="group glass-panel-strong rounded-2xl p-4 text-left transition-transform hover:-translate-y-0.5 hover:border-sky-500/40">
+              <div class="flex items-center justify-between mb-2">
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl glass-subtle text-sky-500"><i data-lucide="scan-line" class="h-4 w-4"></i></span>
+                <i data-lucide="arrow-up-right" class="h-4 w-4 text-[var(--text-muted)] group-hover:text-sky-500 transition-colors"></i>
+              </div>
+              <div class="text-sm font-semibold text-[var(--text-primary)]">What does this X-ray show?</div>
+              <div class="text-xs text-[var(--text-muted)] mt-0.5">Structured radiological findings &amp; observations</div>
+            </button>
+          </div>
         </div>
       </div>
     `;

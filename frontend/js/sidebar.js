@@ -52,7 +52,7 @@ function buildSidebarInner(variant) {
       </div>
     </div>
 
-    <div class="flex-1 overflow-y-auto scrollbar-thin px-3 py-3">
+    <div class="flex-1 min-h-0 overflow-y-auto scrollbar-thin px-3 py-3">
       <p class="mb-2 px-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--text-muted)]">History</p>
       <div id="chat-list-${variant}" class="space-y-1"></div>
     </div>
