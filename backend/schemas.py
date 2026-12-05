@@ -11,11 +11,8 @@ class ChatRequest(BaseModel):
     analysis_depth: Optional[str] = "Detailed"
     include_differential: Optional[bool] = True
     patient_friendly: Optional[bool] = False
+    user_name: Optional[str] = None
 
 
 class SessionCreate(BaseModel):
     title: Optional[str] = None
-
-
-class ProfileUpdate(BaseModel):
-    name: str

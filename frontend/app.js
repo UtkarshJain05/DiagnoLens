@@ -1,5 +1,5 @@
 import { registerChatActions } from './js/chatActions.js';
-import { fetchProfile, sendChatTurn } from './js/chatApi.js';
+import { sendChatTurn } from './js/chatApi.js';
 import { getDomRefs, initSidebarControls, mountSidebars } from './js/sidebar.js';
 import {
   createNewChat,
@@ -103,14 +103,6 @@ function init() {
   refreshMessages();
   checkInputEmpty();
   window.lucide.createIcons();
-
-  fetchProfile().then((remoteName) => {
-    if (remoteName && remoteName !== userName) {
-      userName = remoteName;
-      saveUserName(remoteName);
-      refreshMessages();
-    }
-  });
 }
 
 async function handleSend() {
@@ -159,6 +151,7 @@ async function handleSend() {
   try {
     await sendChatTurn({
       chat: chats[chatIdx],
+      userName,
       content,
       file: currentFiles[0]?.file,
       aiMsgId,

@@ -4,10 +4,8 @@ from .connection import get_connection, init_db
 from .memory_store import (
     get_recent_memory_summaries,
     get_upload_context,
-    get_user_name,
     save_memory_summary,
     save_upload_context,
-    set_user_name,
 )
 
 
@@ -147,13 +145,9 @@ def prepare_chat_turn(
         (session_id, memory_limit),
     ).fetchall()
 
-    profile_row = c.execute("SELECT name FROM user_profile WHERE id = 1").fetchone()
-    user_name = profile_row["name"] if profile_row and profile_row["name"] else None
-
     conn.commit()
     return {
         "session_id": session_id,
-        "user_name": user_name,
         "current_context": current_context,
         "current_content_type": current_content_type,
         "has_new_image": has_new_image,

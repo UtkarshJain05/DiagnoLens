@@ -6,62 +6,6 @@
     "version": "1.0.0"
   },
   "paths": {
-    "/api/profile": {
-      "get": {
-        "tags": [
-          "Profile"
-        ],
-        "summary": "Get stored user profile name",
-        "operationId": "get_profile_api_profile_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Profile"
-        ],
-        "summary": "Save or update user profile name",
-        "operationId": "update_profile_api_profile_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProfileUpdate"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {}
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/api/sessions": {
       "get": {
         "tags": [
@@ -399,6 +343,17 @@
             ],
             "title": "Patient Friendly",
             "default": false
+          },
+          "user_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "User Name"
           }
         },
         "type": "object",
@@ -419,19 +374,6 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
-      },
-      "ProfileUpdate": {
-        "properties": {
-          "name": {
-            "type": "string",
-            "title": "Name"
-          }
-        },
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "title": "ProfileUpdate"
       },
       "SessionCreate": {
         "properties": {

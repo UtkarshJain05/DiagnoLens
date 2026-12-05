@@ -30,24 +30,6 @@ def get_upload_context(context_id: str):
     return None
 
 
-def get_user_name() -> str | None:
-    conn = get_connection()
-    row = conn.execute("SELECT name FROM user_profile WHERE id = 1").fetchone()
-    return row["name"] if row and row["name"] else None
-
-
-def set_user_name(name: str) -> str:
-    clean = " ".join(name.strip().split())[:60]
-    conn = get_connection()
-    conn.execute(
-        "INSERT INTO user_profile (id, name, updated_at) VALUES (1, ?, CURRENT_TIMESTAMP) "
-        "ON CONFLICT(id) DO UPDATE SET name = excluded.name, updated_at = CURRENT_TIMESTAMP",
-        (clean,),
-    )
-    conn.commit()
-    return clean
-
-
 def save_memory_summary(session_id, summary):
     """Save or update a summary for a completed session."""
     conn = get_connection()

@@ -6,19 +6,9 @@ export function deleteRemoteSession(backendId) {
   fetch(`${API_BASE}/api/sessions/${backendId}`, { method: "DELETE" }).catch(() => {});
 }
 
-export async function fetchProfile() {
-  try {
-    const res = await fetch(`${API_BASE}/api/profile`);
-    if (!res.ok) return "";
-    const data = await res.json();
-    return data.name || "";
-  } catch (_) {
-    return "";
-  }
-}
-
 export async function sendChatTurn({
   chat,
+  userName,
   content,
   file,
   aiMsgId,
@@ -57,6 +47,7 @@ export async function sendChatTurn({
       analysis_depth: document.getElementById('select-depth-desktop')?.value || 'Detailed',
       include_differential: document.getElementById('toggle-diff-desktop')?.checked ?? true,
       patient_friendly: document.getElementById('toggle-patient-desktop')?.checked ?? false,
+      user_name: userName || undefined,
     }),
   });
 

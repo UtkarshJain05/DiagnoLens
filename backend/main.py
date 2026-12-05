@@ -11,14 +11,12 @@ from .database.db_manager import (
     delete_session,
     get_all_sessions,
     get_chat_history,
-    get_user_name,
     init_db,
     prepare_chat_turn,
     save_message,
     save_upload_context,
-    set_user_name,
 )
-from .schemas import ChatRequest, ProfileUpdate, SessionCreate
+from .schemas import ChatRequest, SessionCreate
 from .utils.ai_assistant import (
     _ASYNC_HTTP_CLIENT,
     _SYNC_HTTP_CLIENT,
@@ -61,19 +59,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-
-@app.get("/api/profile", tags=["Profile"], summary="Get stored user profile name")
-def get_profile():
-    return {"name": get_user_name()}
-
-
-@app.post("/api/profile", tags=["Profile"], summary="Save or update user profile name")
-def update_profile(profile: ProfileUpdate):
-    clean_name = profile.name.strip()
-    if not clean_name:
-        raise HTTPException(status_code=400, detail="Name cannot be empty.")
-    return {"name": set_user_name(clean_name)}
 
 
 @app.post("/api/sessions", tags=["Sessions"], summary="Create a new chat session")
@@ -138,15 +123,16 @@ async def chat_endpoint(request: ChatRequest, background_tasks: BackgroundTasks)
         memory_limit=5,
     )
     session_id = turn["session_id"]
-    detected_name = extract_user_name(request.message, awaiting_name=not bool(turn["user_name"]))
-    saved_name = await asyncio.to_thread(set_user_name, detected_name) if detected_name else turn["user_name"]
+    client_name = " ".join(request.user_name.strip().split())[:60] if request.user_name and request.user_name.strip() else None
+    detected_name = extract_user_name(request.message, awaiting_name=not bool(client_name))
+    saved_name = detected_name or client_name
 
     async def sse_event_generator():
         yield f"data: SESSION_ID:{session_id}\n\n"
-        if detected_name and saved_name:
-            yield f"data: USER_NAME:{saved_name}\n\n"
+        if detected_name:
+            yield f"data: USER_NAME:{detected_name}\n\n"
             greeting = (
-                f"Nice to meet you, **{saved_name}**! I'll remember your name for our consultations. "
+                f"Nice to meet you, **{detected_name}**! I'll remember your name for our consultations. "
                 "Feel free to ask any health or medical question, or attach a lab report or diagnostic scan."
             )
             yield f"data: {greeting}\n\n"
