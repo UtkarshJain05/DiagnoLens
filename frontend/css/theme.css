@@ -1,0 +1,146 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+:root {
+  /* Luminous Ice & Optical Teal (Light Mode) */
+  --bg-canvas: #eef6f9;
+  --bg-gradient-1: rgba(20, 184, 166, 0.24);
+  --bg-gradient-1-mid: rgba(20, 184, 166, 0.09);
+  --bg-gradient-2: rgba(14, 165, 233, 0.22);
+  --bg-gradient-2-mid: rgba(14, 165, 233, 0.08);
+  --bg-gradient-3: rgba(99, 102, 241, 0.14);
+  --bg-gradient-3-mid: rgba(99, 102, 241, 0.05);
+
+  --glass-surface: rgba(255, 255, 255, 0.68);
+  --glass-surface-strong: rgba(255, 255, 255, 0.82);
+  --glass-surface-subtle: rgba(255, 255, 255, 0.52);
+  --glass-border: rgba(255, 255, 255, 0.82);
+  --glass-border-outer: rgba(15, 23, 42, 0.08);
+  --glass-shadow: 0 12px 36px -12px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent-primary: #0d9488;
+  --accent-secondary: #0284c7;
+  --accent-glow: rgba(13, 148, 136, 0.24);
+
+  --chat-user-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.92), rgba(2, 132, 199, 0.92));
+  --chat-user-text: #ffffff;
+  --chat-ai-bg: rgba(255, 255, 255, 0.72);
+  --chat-ai-border: rgba(255, 255, 255, 0.9);
+
+  --reticle-dot: rgba(15, 23, 42, 0.06);
+  --scrollbar-thumb: rgba(15, 23, 42, 0.14);
+  --scrollbar-thumb-hover: rgba(13, 148, 136, 0.4);
+  --danger: #e11d48;
+}
+
+html[data-theme="dark"] {
+  /* Deep Obsidian & Bioluminescent Cyan (Dark Mode) */
+  --bg-canvas: #050a14;
+  --bg-gradient-1: rgba(45, 212, 191, 0.2);
+  --bg-gradient-1-mid: rgba(45, 212, 191, 0.07);
+  --bg-gradient-2: rgba(56, 189, 248, 0.18);
+  --bg-gradient-2-mid: rgba(56, 189, 248, 0.06);
+  --bg-gradient-3: rgba(129, 140, 248, 0.15);
+  --bg-gradient-3-mid: rgba(129, 140, 248, 0.05);
+
+  --glass-surface: rgba(15, 23, 42, 0.62);
+  --glass-surface-strong: rgba(15, 23, 42, 0.78);
+  --glass-surface-subtle: rgba(30, 41, 59, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-outer: rgba(56, 189, 248, 0.14);
+  --glass-shadow: 0 16px 42px -12px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #2dd4bf;
+  --accent-secondary: #38bdf8;
+  --accent-glow: rgba(45, 212, 191, 0.28);
+
+  --chat-user-bg: linear-gradient(135deg, rgba(13, 148, 136, 0.48), rgba(2, 132, 199, 0.5));
+  --chat-user-text: #f8fafc;
+  --chat-ai-bg: rgba(15, 23, 42, 0.62);
+  --chat-ai-border: rgba(255, 255, 255, 0.11);
+
+  --reticle-dot: rgba(148, 163, 184, 0.09);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.22);
+  --scrollbar-thumb-hover: rgba(45, 212, 191, 0.45);
+  --danger: #fb7185;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--glass-border-outer);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+/* --- Ambient Optical Backdrop (GPU-free soft radial gradients) --- */
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+}
+
+.ambient-orb-1 {
+  width: 66vw;
+  height: 66vw;
+  max-width: 860px;
+  max-height: 860px;
+  top: -22%;
+  left: -14%;
+  background: radial-gradient(circle, var(--bg-gradient-1) 0%, var(--bg-gradient-1-mid) 38%, transparent 70%);
+}
+
+.ambient-orb-2 {
+  width: 62vw;
+  height: 62vw;
+  max-width: 800px;
+  max-height: 800px;
+  bottom: -24%;
+  right: -12%;
+  background: radial-gradient(circle, var(--bg-gradient-2) 0%, var(--bg-gradient-2-mid) 38%, transparent 70%);
+}
+
+.ambient-orb-3 {
+  width: 48vw;
+  height: 48vw;
+  max-width: 640px;
+  max-height: 640px;
+  top: 30%;
+  left: 36%;
+  background: radial-gradient(circle, var(--bg-gradient-3) 0%, var(--bg-gradient-3-mid) 40%, transparent 72%);
+}
+
+.ambient-reticle {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--reticle-dot) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.85) 20%, transparent 80%);
+}
